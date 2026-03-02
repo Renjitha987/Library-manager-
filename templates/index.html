@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3 class="mb-4">Welcome to Library Manager</h3>
+<div class="row">
+  <div class="col-md-6">
+    <div class="card text-center">
+      <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-book-fill"></i> Books</h5>
+        <p class="card-text display-4">{{ book_count }}</p>
+        <a href="/books/" class="btn btn-primary">View Books</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card text-center">
+      <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-people-fill"></i> Members</h5>
+        <p class="card-text display-4">{{ member_count }}</p>
+        <a href="/members/" class="btn btn-primary">View Members</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

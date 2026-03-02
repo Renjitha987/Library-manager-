@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3>Feedback</h3>
+
+<form method="post" id="feedback-form">
+    {% csrf_token %}
+    {{ form.messages }}
+
+    <div class="mb-3">
+        <label for="feedback-input" class="form-label">Enter message:</label>
+        <div class="input-group">
+            <input type="text" id="feedback-input" class="form-control">
+            <button type="button" class="btn btn-outline-secondary" id="add-feedback">Add</button>
+        </div>
+    </div>
+
+    <div id="badges-container" class="mb-3"></div>
+
+    <button type="submit" class="btn btn-primary">Submit Feedback</button>
+</form>
+
+<script>
+(function() {
+    const input = document.getElementById('feedback-input');
+    const addBtn = document.getElementById('add-feedback');
+    const container = document.getElementById('badges-container');
+    const hidden = document.getElementById('id_messages');
+
+    function refreshHidden() {
+        const texts = Array.from(container.querySelectorAll('.badge')).map(b => b.textContent.trim());
+        hidden.value = texts.join(',');
+    }
+
+    function makeBadge(text) {
+        const span = document.createElement('span');
+        span.className = 'badge bg-secondary me-1';
+        span.textContent = text;
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'btn-close btn-close-white btn-sm ms-1';
+        remove.setAttribute('aria-label', 'Remove');
+        remove.addEventListener('click', () => {
+            span.remove();
+            refreshHidden();
+        });
+        span.appendChild(remove);
+        return span;
+    }
+
+    addBtn.addEventListener('click', () => {
+        const val = input.value.trim();
+        if (val) {
+            container.appendChild(makeBadge(val));
+            input.value = '';
+            refreshHidden();
+        }
+        input.focus();
+    });
+
+    input.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            addBtn.click();
+        }
+    });
+})();
+</script>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3>Book List</h3>
+
+<form method="get" class="mb-3 d-flex">
+    <input type="text" name="q" value="{{ query }}" placeholder="Search books" class="form-control me-2">
+    <button class="btn btn-outline-secondary" type="submit">Search</button>
+</form>
+
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Books</li>
+  </ol>
+</nav>
+
+<a class="btn btn-success mb-3" href="{% url 'book_add' %}">Add Book</a>
+
+{% for book in books %}
+<div class="card mb-3">
+  <div class="card-body">
+    <h5 class="card-title">{{ book.title }}</h5>
+    <p class="card-text">Author: {{ book.author }}</p>
+    <p class="card-text">ISBN: {{ book.isbn }}</p>
+    <p class="card-text">Copies: {{ book.available_copies }}</p>
+    <a class="btn btn-info btn-sm btn-spacing" data-bs-toggle="modal" data-bs-target="#bookModal{{ book.id }}">View</a>
+    <a class="btn btn-primary btn-sm btn-spacing" href="{% url 'book_edit' book.id %}">Edit</a>
+    <a class="btn btn-danger btn-sm" href="{% url 'book_delete' book.id %}">Delete</a>
+  </div>
+  <!-- Modal -->
+  <div class="modal fade" id="bookModal{{ book.id }}" tabindex="-1" aria-labelledby="bookModalLabel{{ book.id }}" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="bookModalLabel{{ book.id }}">{{ book.title }}</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p><strong>Author:</strong> {{ book.author }}</p>
+          <p><strong>ISBN:</strong> {{ book.isbn }}</p>
+          <p><strong>Copies:</strong> {{ book.available_copies }}</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% empty %}
+<p>No books available</p>
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Members</li>
+  </ol>
+</nav>
+
+<h3>Member List</h3>
+
+<form method="get" class="mb-3 d-flex">
+    <input type="text" name="q" value="{{ query }}" placeholder="Search members" class="form-control me-2">
+    <button class="btn btn-outline-secondary" type="submit">Search</button>
+</form>
+
+<a class="btn btn-success mb-3" href="{% url 'member_add' %}">Add Member</a>
+
+{% for member in members %}
+<div class="card mb-3">
+  <div class="card-body">
+    <h5 class="card-title">{{ member.name }}</h5>
+    <p class="card-text">Membership ID: {{ member.membership_id }}</p>
+    <p class="card-text">Email: {{ member.email }}</p>
+    <p class="card-text">Active: {{ member.active }}</p>
+    <a class="btn btn-info btn-sm btn-spacing" data-bs-toggle="modal" data-bs-target="#memberModal{{ member.id }}">View</a>
+    <a class="btn btn-primary btn-sm btn-spacing" href="{% url 'member_edit' member.id %}">Edit</a>
+    <a class="btn btn-danger btn-sm" href="{% url 'member_delete' member.id %}">Delete</a>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="memberModal{{ member.id }}" tabindex="-1" aria-labelledby="memberModalLabel{{ member.id }}" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="memberModalLabel{{ member.id }}">{{ member.name }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Membership ID:</strong> {{ member.membership_id }}</p>
+        <p><strong>Email:</strong> {{ member.email }}</p>
+        <p><strong>Active:</strong> {{ member.active }}</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% empty %}
+<p>No members found</p>
+{% endfor %}
+
+{% endblock %}

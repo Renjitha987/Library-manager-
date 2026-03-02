@@ -1,0 +1,59 @@
+/* Custom styles for LibraryManager */
+body {
+    background-color: #f8f9fa;
+}
+
+.item-box {
+    border: 1px solid #ddd;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 0.5rem;
+    background-color: #fafafa;
+    transition: box-shadow .3s;
+}
+
+.item-box:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,.1);
+}
+
+.card {
+    transition: transform .2s, box-shadow .2s;
+}
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 12px rgba(0,0,0,.1);
+}
+
+form .form-control {
+    display: block;
+    width: 100%;
+    padding: .375rem .75rem;
+    margin-bottom: .5rem;
+    border: 1px solid #ccc;
+    border-radius: .25rem;
+}
+
+.btn-spacing {
+    margin-right: .5rem;
+}
+
+/* dark mode */
+body.dark-mode {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+body.dark-mode .navbar {
+    background-color: #1f1f1f !important;
+}
+body.dark-mode .card {
+    background-color: #1e1e1e;
+    color: #e0e0e0;
+}
+body.dark-mode .footer {
+    background-color: #1f1f1f;
+    color: #bbb;
+}
+body.dark-mode .btn-primary {
+    background-color: #375a7f;
+    border-color: #375a7f;
+}
